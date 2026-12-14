@@ -64,7 +64,7 @@ $('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let v=JSON
 async function sync(auto=false){$('sync').disabled=true;$('sync').textContent='Syncing…';if(!auto)announce('Downloading community catalog…');try{let res=await fetch(SOURCE,{signal:AbortSignal.timeout(14000),cache:'no-cache'});if(!res.ok)throw Error('HTTP '+res.status);let raw=await res.json();indexCatalog(raw);useCatalog(raw);if(!auto)announce('Catalog synced.')}catch(err){if(!auto)announce('Sync unavailable. Starter pool still works. You can also import catalog.json manually.');}finally{$('sync').disabled=false;$('sync').textContent='↻ Sync catalog'}}$('sync').onclick=()=>sync();
 
 // Add future official challenges here; IDs stay stable for saved progress.
-const presets=[{id:'classic',name:'Chaos Roulette',rules:'',perks:4,gear:true}];
+const presets=[{id:'classic',name:'Roulette',rules:'',perks:4,gear:true}];
 function freshProgress(gear){let b=blank();b.opts.killer.gear=gear;b.opts.survivor.gear=gear;return {done:b.done,opts:b.opts,build:b.build}}
 function ensureChallenges(){let old=Array.isArray(state.challenges)?state.challenges:[];if(!old.length)old=[{id:'classic',progress:{done:state.done,opts:state.opts,build:state.build}}];state.challenges=presets.map(c=>({...c,progress:old.find(x=>x.id===c.id)?.progress||freshProgress(c.gear)}));if(!state.challenges.some(c=>c.id===state.activeChallenge)){state.activeChallenge=presets[0].id;let p=state.challenges[0].progress;state.done=p.done;state.opts=p.opts;state.build=p.build}}
 function activeChallenge(){return state.challenges.find(c=>c.id===state.activeChallenge)}
